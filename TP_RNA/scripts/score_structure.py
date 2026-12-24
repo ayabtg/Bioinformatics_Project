@@ -49,10 +49,15 @@ def parse_args() -> argparse.Namespace:
 
     return parser.parse_args()
 
+# Same maximum distance (in Å) as in the training step
+MAX_DISTANCE = 20.0
+
+
 def get_raw_distances(structure, atom_type="C3'"):
     distances = {bp: [] for bp in BASE_PAIRS}
 
-    for model in structure:
+    # NMR files contain several models of the same molecule: use the first one only
+    for model in list(structure)[:1]:
         for chain in model:
             atoms = extract_c3_atoms(chain, atom_type)
             n = len(atoms)
@@ -67,6 +72,10 @@ def get_raw_distances(structure, atom_type="C3'"):
                         continue
 
                     dist = calculate_ED(a1, a2)
+
+                    # Skip pairs outside the distance range used for training
+                    if dist >= MAX_DISTANCE:
+                        continue
 
                     pair = ''.join(sorted((b1, b2)))
                     pair = SORTED_PAIR_TO_CANONICAL.get(pair, None)

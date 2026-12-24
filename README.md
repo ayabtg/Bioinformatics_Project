@@ -49,7 +49,8 @@ python scripts/plot_basic_stats.py
 ## Limitations
 
 - The training set is very small (6 structures), so the potentials show the method and are not ready for real predictions.
-- Scores are not normalised by length, and they add up all the models of a file. Structures of different sizes, or NMR files with several models, cannot be compared directly.
+- Only pairs closer than 20 Å are scored, as in the training step. For NMR files with several models, only the first model is used.
+- Scores are not normalised by length, so structures of different sizes cannot be compared directly.
 
 ## Authors
 
